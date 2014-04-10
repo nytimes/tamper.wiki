@@ -6,7 +6,7 @@
 #### Encoders
 
   * [Ruby](RubyEncoder)
-  * [Go](GoEncoder)
+  * Go (coming soon)
 
 #### Protocol
 
