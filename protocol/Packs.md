@@ -32,7 +32,7 @@ red, black, yellow | `111`
 
 In an integer pack, each choice is encoded as the value's index in the possibilities array.
 
-Rather than using standard 8-bit ints, the size of the int is scaled to `log(possibilities.length + 1).ceil` -- the minimal bit length required to represent the max possibility plus a null option.  This is called the `bit_window_width`.
+Rather than using standard 8-bit ints, the size of the int is scaled to `log(possibilities.length + 1).ceil` &mdash; the minimal bit length required to represent the max possibility plus a null option.  This is called the `bit_window_width`.
 
 If multiple choices are possible for each item, the `item_window_width` is equal to the `num_choices * bit_window_width`.
 
