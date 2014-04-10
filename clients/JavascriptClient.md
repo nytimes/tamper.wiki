@@ -1,1 +1,21 @@
 ### Quick Start
+
+```bash
+wget https://github.com/newsdev/tamper/raw/opensource/clients/js/tamper.js
+```
+
+```html
+<!-- load underscore -->
+<script src="//cdnjs.cloudflare.com/ajax/libs/underscore.js/1.6.0/underscore-min.js"></script>
+
+<!-- load tamper -->
+<script src="tamper.js"></script>
+
+
+<script>
+$.ajax("/tamper_pack.js", {
+       success: function(data) {
+          window.data = Tamper.unpackData(data);
+       }});
+</script>
+```
