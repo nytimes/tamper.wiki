@@ -1,6 +1,6 @@
-### Clients
-  * Javascript
+#### Clients
+  * [JavascriptClient](Javascript)
 
-### Encoders
+#### Encoders
 
   * Ruby
