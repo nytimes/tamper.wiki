@@ -53,3 +53,116 @@ When the number of choices is low relative to the number of possiblities, it's m
 In a BitmapPack, red would encode as three bits: `100`.<br />But in a IntegerPack, red is represented as `01`.
 
 IntegerPacks should be used when `max_choices * log(possibilities.length)) < possibilities.length`.
+
+
+### Existence pack
+
+The ExistencePack is a special encoding of the guids included in a pack.
+
+This could be represented as a bitmap array, with a bit flipped to true for each guid.  But since guid spaces are often contiguous, the size of the pack can be dramatically reduced by with control codes for large gaps ("skips") or big blocks ("runs").
+
+The ExistencePack is a series of blocks that each begin with an 8-bit control code.  Currently there are three codes:
+
+code                            | Binary representation
+--------------------------------|-----------------------
+bitmap (literal representation) | `00000000`
+skip                            | `00000001`
+run                             | `00000010`
+
+
+#### bitmap blocks
+
+Each bit in the bitmap represents a literal true (guid exists at this index) or false (guid does not exist) value.
+
+The bitmap is always packed into an even number of bytes.  If the bitmap does not completely fill its last byte, these bits are considered "remainder bits".
+
+The length of the bitmap and its remainder are encoded before the data:
+
+  * 8-bit control code (`00000000`)
+  * 32-bit int, number of full bytes to include (does not include any remainder)
+  * 8-bit  int, number of remaider bits
+  * bitmap
+
+
+#### skip blocks
+
+If there is a large gap in guids, encode:
+
+  * 8-bit control code (`00000001`)
+  * 32-bit integer representing number of guids to skip
+
+
+For example,
+
+```
+00000001 00000000 00000000 00000000 01100100
+
+```
+
+tells the client to skip 100 guids.  This is only space-efficient if the skip is greater than 40.
+
+
+#### skip blocks
+
+If there is a large continguous block of  guids, encode:
+
+  * 8-bit control code (`00000010`)
+  * 32-bit integer representing number of guids in the run
+
+
+For example,
+
+```
+00000010 00000000 00000000 00000000 01100100
+
+```
+
+tells the client keep 100 guids.
+
+
+#### A complete example
+
+To encode the existence of:
+
+```json
+[0,1,2,3,6,10,12,14,16,17,18,19,20,21,22,23,25,31,32,97]
+```
+
+We produce:
+```
+    00000000 00000000 00000000 00000000 00000100 00000001
+    11110010 00101010 11111111 01000001 10000000 00000001
+    00000000 00000000 00000000 01000000 00000000 00000000 
+    00000000 00000000 00000000 00000001 10000000  
+```
+
+Full breakdown:
+
+```
+| KEEP CODE | 32-bit uint (keep 4 bytes)          | 
+  00000000    00000000 00000000 00000000 00000100   
+
+| 8bit uint (1 bit remainder) | 
+  00000001   
+
+| 4-byte + 1 bit existence bitmap (0,1,2,3,6,10,12,14,16,17,18,19,20,21,22,23,25,31,32,97)
+  11110010 00101010 11111111 01000001 1|
+
+| Right padding |
+  0000000
+
+| SKIP CODE | 32-bit uint - number of guids to skip (skip 33-96) |
+  00000001    00000000 00000000 00000000 01000000   
+
+| KEEP CODE | 32-bit uint (keep 0 bytes)          | 
+  00000000    00000000 00000000 00000000 00000000   
+
+| 8bit uint (1 bit remainder) | 
+  00000001   
+
+| 1-bit existence bitmap (98) |
+  1
+
+| Right padding |
+  0000000
+```
