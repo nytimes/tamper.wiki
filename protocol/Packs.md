@@ -50,6 +50,6 @@ red, black, yellow | `111`           | `011011` (1,2,3)
 
 When the number of choices is low relative to the number of possiblities, it's more efficent to use an Integer pack.  Imagine that in our color example we limit items to a single choice.
 
-In a BitmapPack, red would encode as three bits: `100`.  But in a IntegerPack, red is represented as `01`.
+In a BitmapPack, red would encode as three bits: `100`.<br />But in a IntegerPack, red is represented as `01`.
 
 IntegerPacks should be used when `max_choices * log(possibilities.length)) < possibilities.length`.
