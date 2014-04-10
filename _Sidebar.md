@@ -1,7 +1,6 @@
-**Clients**
-
+##### Clients
   * [Javascript](JavascriptClient)
 
-**Encoders**
+##### Encoders
 
   * Ruby
