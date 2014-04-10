@@ -19,10 +19,10 @@ In the bitmap pack, each bit respresents a possibility.  To pack an item:
 
 Take for example a `color` attribute with three possibilities: red, black, and yellow.  Here's how different values would encode:
 
-Data | Bitmap encoding
-----------------------
-red | `100`
-black | `010`
-yellow | `001`
-red, yellow | `101`
+Data               | Bitmap encoding
+------------------------------------
+red                | `100`
+black              | `010`
+yellow             | `001`
+red, yellow        | `101`
 red, black, yellow | `111`
