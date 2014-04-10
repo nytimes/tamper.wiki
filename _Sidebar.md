@@ -3,4 +3,5 @@
 
 #### Encoders
 
-  * Ruby
+  * [Ruby](RubyEncoder)
+  * [Go](GoEncoder)
