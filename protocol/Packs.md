@@ -40,7 +40,7 @@ Our color example would require a 2-bit int since there are 4 choices: red, blac
 
 
 Data               | Bitmap encoding | Integer Encoding
--------------------|------------------------------------
+-------------------|-----------------|------------------
 red                | `100`           | `01` (1)
 black              | `010`           | `10` (2)
 yellow             | `001`           | `11` (3)
