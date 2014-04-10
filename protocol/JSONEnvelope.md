@@ -1,7 +1,7 @@
 Clients expect Tamper data to be presented in a JSON envelope.  Here's the minimum required data:
 
 
-```
+```json
 {
   "existence" : {
     "encoding" : "existence",
@@ -9,4 +9,4 @@ Clients expect Tamper data to be presented in a JSON envelope.  Here's the minim
   },
   "attributes" : []
 }
-```json
+```
