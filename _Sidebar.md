@@ -1,5 +1,5 @@
 #### Clients
-  * [JavascriptClient](Javascript)
+  * [Javascript](JavascriptClient)
 
 #### Encoders
 
