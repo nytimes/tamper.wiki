@@ -1,5 +1,4 @@
   * [Overview](Home)
-  * [Protocol](Protocol)
 
 #### Clients
   * [Javascript](JavascriptClient)
@@ -8,3 +7,8 @@
 
   * [Ruby](RubyEncoder)
   * [Go](GoEncoder)
+
+#### Protocol
+
+  * [Envelope](JSONEnvelope)
+  * [Pack](Packs)
