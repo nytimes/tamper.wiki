@@ -1,4 +1,4 @@
-Clients expect Tamper data to be presented in a JSON envelope.  Here's the minimum required data:
+Clients expect Tamper data to be presented in a JSON envelope.<br />Here's the minimum required data:
 
 
 ```json
