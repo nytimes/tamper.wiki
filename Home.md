@@ -19,6 +19,8 @@ Each value is 4-5 bytes; including punctiation 27 bytes are required per item.
 
 But using Tamper's binary encoding we can express the same data as `10`, or 0.25 bytes!
 
+Full details of Tamper's encoding scheme are in the [protocol docs](Packs).
+
 ### How do I get started?
 
 Tamper is intended as a companion to pourover.js, but can be used independently.
