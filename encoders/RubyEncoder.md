@@ -70,7 +70,6 @@ data = [{ 'id' : '1', 'zip_code' : '06475' }, { 'id' : '1', 'zip_code' : '91647'
 end
 ```
 
-
 ### Outputting pack
 
 ```ruby
