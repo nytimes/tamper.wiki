@@ -1,4 +1,4 @@
-  * [Overview](https://newsdev.github.io/pourover)
+  * [Overview](https://newsdev.github.io/tamper)
 
 #### Clients
   * [Javascript](https://github.com/newsdev/tamper/wiki/JavascriptClient)
