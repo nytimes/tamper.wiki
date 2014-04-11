@@ -1,7 +1,7 @@
 ### Quick Start
 
 ```bash
-wget https://github.com/newsdev/tamper/raw/opensource/clients/js/tamper.js
+wget https://github.com/newsdev/tamper/raw/opensource/clients/js/dist/tamper-1.0.0.min.js
 ```
 
 ```html
