@@ -5,14 +5,14 @@ Tamper is a serialization protocol for categorical data.  It achieves high compr
 Take, for example, a boolean attribute.  In naïve JSON we would represent this as a "true" or "false" string:
 
 ```json
-{
+[{
   "guid" : 1,
   "edpick" : true
 },
 {
   "guid" : 1,
   "edpick" : false
-}
+}]
 ```
 
 Each value is 4-5 bytes; including punctiation 27 bytes are required per item.
