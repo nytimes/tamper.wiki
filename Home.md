@@ -25,7 +25,7 @@ Full details of Tamper's encoding scheme are in the [protocol docs](Packs).
 
 ### How do I get started?
 
-Tamper is intended as a companion to pourover.js, but can be used independently.
+Tamper is intended as a companion to [pourover.js](http://newsdev.github.io/pourover/), but can be used independently.
 
 You'll need:
 
