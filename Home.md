@@ -23,7 +23,7 @@ Full details of Tamper's encoding scheme are in the [protocol docs](Packs).
 
 ----
 
-#### How do I get started?
+### How do I get started?
 
 Tamper is intended as a companion to pourover.js, but can be used independently.
 
@@ -35,7 +35,7 @@ You'll need:
 
 ---
 
-### How does Tamper compare to other serialization approaches?
+#### How does Tamper compare to other serialization approaches?
 
 ##### gzipped JSON
 
