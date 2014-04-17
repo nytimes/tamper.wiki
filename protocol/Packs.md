@@ -1,7 +1,7 @@
 Currently Tamper supports three types of packs:
   
   * **ExistencePack**, used to specify the range of guids in the pack
-  * **BitmapPack**, a fixed-width encoding where each bit represents a distinct possiblity
+  * **BitmapPack**, a fixed-width encoding where each bit represents a distinct possibility
   * **IntegerPack**, where selected possibilities are encoded as integers
 
 
@@ -11,10 +11,10 @@ Currently Tamper supports three types of packs:
 
 ### Bitmap pack
 
-In a bitmap pack, each bit respresents a possibility.  To pack an item:
+In a bitmap pack, each bit represents a possibility.  To pack an item:
 
-  1. Allocate an array of bits for the item.  Length should equal the number of possiblities.
-  1. Find the index of the item's values in the array of possiblities
+  1. Allocate an array of bits for the item.  Length should equal the number of possibilities.
+  1. Find the index of the item's values in the array of possibilities
   2. Flip the corresponding bits to 1
 
 Take for example a color attribute with three possibilities: red, black, and yellow.  Here's how different values would encode:
@@ -48,7 +48,7 @@ red, yellow        | `101`           | `0111` (1,3)
 red, black, yellow | `111`           | `011011` (1,2,3)
 `null`             | `000`           | `00` (0)
 
-When the number of choices is low relative to the number of possiblities, it's more efficent to use an Integer pack.  Imagine that in our color example we limit items to a single choice.
+When the number of choices is low relative to the number of possibilities, it's more efficient to use an Integer pack.  Imagine that in our color example we limit items to a single choice.
 
 In a BitmapPack, red would encode as three bits: `100`.<br />But in a IntegerPack, red is represented as `01`.
 
@@ -80,7 +80,7 @@ The length of the bitmap and its remainder are encoded before the data:
 
   * 8-bit control code (`00000000`)
   * 32-bit int, number of full bytes to include (does not include any remainder)
-  * 8-bit  int, number of remaider bits
+  * 8-bit  int, number of remainder bits
   * bitmap
 
 
@@ -102,9 +102,9 @@ For example,
 tells the client to skip 100 guids.  This is only space-efficient if the skip is greater than 40.
 
 
-#### skip blocks
+#### run
 
-If there is a large continguous block of  guids, encode:
+If there is a large contiguous block of  guids, encode:
 
   * 8-bit control code (`00000010`)
   * 32-bit integer representing number of guids in the run
