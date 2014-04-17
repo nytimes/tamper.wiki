@@ -1,1 +1,1 @@
-See latest usage docs in the [ruby gem](https://github.com/NYTimes/tamper/tree/opensource/encoders/ruby).
+See latest usage docs in the [ruby gem](https://github.com/NYTimes/tamper/tree/master/encoders/ruby).
