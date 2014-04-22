@@ -1,11 +1,12 @@
   * [Overview](https://newsdev.github.io/tamper)
 
 #### Clients
-  * [Javascript](https://github.com/NYTimes/tamper/wiki/JavascriptClient)
+  * [JavaScript](https://github.com/NYTimes/tamper/wiki/JavascriptClient)
 
 #### Encoders
 
   * [Ruby](https://github.com/NYTimes/tamper/wiki/RubyEncoder)
+  * [JavaScript](https://github.com/oztu/tamp)
   * Go (coming soon)
 
 #### Protocol
