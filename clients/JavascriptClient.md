@@ -7,7 +7,8 @@ wget https://github.com/newsdev/tamper/raw/opensource/clients/js/dist/tamper-1.0
 ```html
 <!-- load underscore -->
 <script src="//cdnjs.cloudflare.com/ajax/libs/underscore.js/1.6.0/underscore-min.js"></script>
-
+<!-- load jquery -->
+<script src="http://code.jquery.com/jquery-latest.js"></script>
 <!-- load tamper -->
 <script src="tamper.js"></script>
 
